@@ -1,4 +1,4 @@
-# Dental Specialist Referral Assistant v0.1.41 one-button pilot
+# Dental Specialist Referral Assistant v0.1.42 one-button pilot
 
 Use fictional Eaglesoft records on the doctor’s office PC. Extract the ZIP into its own folder and open index.html in Chrome. Keep the pilot tab selected when starting import. The current office referral app and the earlier two-button pilot can be opened separately.
 
@@ -19,7 +19,7 @@ Use fictional Eaglesoft records on the doctor’s office PC. Extract the ZIP int
 5. Add **Focus window** after writing the clipboard. Choose **By title and/or class** and enter the capture title below. Then add **Send keys**, choose **By title and/or class**, and use the same title. This key tells the app to focus its hidden input. The title changes so the next action can check that focus reached the input.
 
        Window title: Referral capture %ReferralRequest% - Google Chrome
-       Text to send: {F8}
+       Text to send: {F13}
 
 6. Add **Wait** for one second, then **If window**. Set it to **By title and/or class**, enter the paste title below, and choose **Is focused**. Inside that condition, add **Send keys** with **By title and/or class** and the same paste title. Use the keystroke below. Use the actual Chrome caption suffix shown on the office PC if it differs from the example.
 
