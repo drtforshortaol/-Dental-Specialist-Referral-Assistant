@@ -1,4 +1,4 @@
-# Dental Specialist Referral Assistant v0.1.42 one-button pilot
+# Dental Specialist Referral Assistant v0.1.43 one-button pilot
 
 Use fictional Eaglesoft records on the doctor’s office PC. Extract the ZIP into its own folder and open index.html in Chrome. Keep the pilot tab selected when starting import. The current office referral app and the earlier two-button pilot can be opened separately.
 
@@ -29,6 +29,10 @@ Use fictional Eaglesoft records on the doctor’s office PC. Extract the ZIP int
 7. After sending the paste keystroke, wait one second for Chrome to receive it. Finish with **Get clipboard text** and use **Clear clipboard contents** only if the returned text still equals **%ReferralPacket%**. Route errors from the Chrome handoff actions to this same cleanup so a focus failure still clears this capture when it remains on the clipboard. In the Chrome handoff actions, **On error → Continue flow run → Go to label** can route to a **Clipboard cleanup** label before **Get clipboard text**. Save the flow.
 
 Both **Send keys** actions target one explicit Chrome window. A focus check that fails should skip the paste. The app also cancels the paste if Chrome loses focus after the receiver is ready.
+
+## Read the import status
+
+The app shows when Chrome receives F13. If the import times out, the message distinguishes a missing F13 signal from a missing paste. A successful Power Automate notification can also appear after clipboard cleanup, so check the referral fields and the app status to verify the transfer.
 
 ## Test on the office PC
 
