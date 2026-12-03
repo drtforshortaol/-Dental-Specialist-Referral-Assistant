@@ -84,7 +84,7 @@
 <a class="action" href="lab-directions.pdf" target="_blank" rel="noopener noreferrer">Print directions</a>
 </div>
 </section>
-<footer><span id="version">v0.1.42 pilot</span><button id="refresh-app" class="subtle" hidden>Clear app cache and reload</button><span id="pwa-status" role="status"></span></footer>
+<footer><span id="version">v0.1.43 pilot</span><button id="refresh-app" class="subtle" hidden>Clear app cache and reload</button><span id="pwa-status" role="status"></span></footer>
 </main>
 <div id="print-sheet" hidden></div>
 <script>
@@ -2171,7 +2171,10 @@ importButton.addEventListener('click', () => {
   importButton.disabled = true;
   $('import-status').textContent = 'Waiting for Power Automate. Leave the Eaglesoft Edit Patient window open.';
   importTimeout = setTimeout(() => {
-    clearImport('Import timed out. Try again with Edit Patient open, or enter the details manually.');
+    const message = pasteReady
+      ? 'Import timed out after Chrome received F13. Power Automate did not paste the patient details.'
+      : 'Import timed out before Chrome received F13. Check that Edit Patient and the pilot tab are open.';
+    clearImport(message);
   }, 120000);
 
   const args = new URLSearchParams({
@@ -2198,6 +2201,7 @@ document.addEventListener('keydown', event => {
   }
   pasteReady = true;
   document.title = 'Referral paste ' + activeRequest;
+  $('import-status').textContent = 'Chrome received F13. Waiting for Power Automate to paste.';
 });
 
 function importBirthDate(raw) {
