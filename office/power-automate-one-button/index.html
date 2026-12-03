@@ -84,7 +84,7 @@
 <a class="action" href="lab-directions.pdf" target="_blank" rel="noopener noreferrer">Print directions</a>
 </div>
 </section>
-<footer><span id="version">v0.1.41 pilot</span><button id="refresh-app" class="subtle" hidden>Clear app cache and reload</button><span id="pwa-status" role="status"></span></footer>
+<footer><span id="version">v0.1.42 pilot</span><button id="refresh-app" class="subtle" hidden>Clear app cache and reload</button><span id="pwa-status" role="status"></span></footer>
 </main>
 <div id="print-sheet" hidden></div>
 <script>
@@ -2181,9 +2181,9 @@ importButton.addEventListener('click', () => {
   window.location.href = 'ms-powerautomate:/console/flow/run?' + args.toString().replaceAll('+', '%20');
 });
 
-// Power Automate sends F8 to this request's Chrome window before sending the clipboard.
+// Power Automate sends F13 to this request's Chrome window before sending the clipboard.
 document.addEventListener('keydown', event => {
-  if (!activeRequest || event.key !== 'F8' || event.repeat || !document.hasFocus()) return;
+  if (!activeRequest || event.key !== 'F13' || event.repeat || !document.hasFocus()) return;
   event.preventDefault();
   if (patientFormOccupied()) {
     clearImport(occupiedMessage);
