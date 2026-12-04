@@ -12,4 +12,4 @@ Pending workstation checks include a normal run with the temporary Display messa
 
 ## December 4, 2026
 
-The v0.1.43 pilot successfully imported a fictional record on the doctor’s office PC. On December 3, an attempt had finished in Power Automate while the referral fields remained blank. The v0.1.43 status can distinguish a missing F13 signal from a missing paste. No failed run status has been captured with that diagnostic. A consecutive import in the same tab and recovery after a deliberately failed attempt remain to be checked.
+The v0.1.43 pilot successfully imported a fictional record on the doctor’s office PC. On December 3, an attempt had finished in Power Automate while the referral fields remained blank. The v0.1.43 status can distinguish a missing F13 signal from a missing paste. No failed run status has been captured with that diagnostic. Glenn then confirmed a second import succeeded in the same Chrome tab after using Clear referral, with Power Automate open in the background. Recovery after a deliberately failed attempt remains to be checked.
